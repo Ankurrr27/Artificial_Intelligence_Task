@@ -1,0 +1,72 @@
+AI Assignment: Path Planning using A* and Dijkstra Algorithm
+
+Objective:
+The goal of this assignment was to implement an optimal path planning solution using A* Search Algorithm and compare its performance with Dijkstra’s Algorithm. The algorithms were applied on a given graph representing nodes and edges for a robot motion planning problem.
+
+Dataset Description:
+Two CSV files were provided:
+
+1. nodes.csv
+Each row contains:
+ID, x-coordinate, y-coordinate, heuristic-cost-to-go
+
+This file represents the position of nodes and the estimated distance to the goal node.
+
+2. edges.csv
+Each row contains:
+ID1, ID2, Cost
+
+This file represents bidirectional connections between nodes along with traversal cost.
+
+Graph Representation:
+The graph was constructed using an adjacency list. Each node maintains a list of its connected neighbors and corresponding edge costs.
+
+Algorithms Implemented:
+
+1. A* Search Algorithm
+A* is an informed search algorithm that uses the evaluation function:
+
+    f(n) = g(n) + h(n)
+
+Where:
+g(n) = actual cost from start to node n
+h(n) = heuristic estimate from node n to goal
+
+The heuristic values were directly taken from nodes.csv, ensuring optimistic estimates required for optimality.
+
+2. Dijkstra’s Algorithm
+Dijkstra’s algorithm computes the shortest path without using heuristic information. It expands nodes purely based on accumulated path cost.
+
+Implementation Details:
+
+- Graph was loaded from CSV files.
+- Priority Queue (Min Heap) was used for node selection.
+- Parent tracking was implemented to reconstruct final path.
+- Both algorithms were run from:
+
+    Start Node: 1
+    Goal Node: 12
+
+Performance Comparison:
+
+Metric                 A* Algorithm     Dijkstra Algorithm
+----------------------------------------------------------
+Path Found             Optimal          Optimal
+Total Cost             (Refer Output)   (Refer Output)
+Nodes Explored         Less             More
+
+Observation:
+A* explored fewer nodes compared to Dijkstra while still producing the same optimal path. This demonstrates the advantage of heuristic-guided search.
+
+Conclusion:
+The A* algorithm significantly improves efficiency by reducing the search space using heuristic guidance. It is better suited for motion planning problems where an admissible heuristic is available.
+
+Output Files Generated:
+
+- astar_path.csv
+- dijkstra_path.csv
+- comparison.txt
+
+These files contain the computed paths and performance statistics.
+
+This implementation successfully demonstrates the effectiveness of heuristic-based search in real-world robotic navigation problems.
